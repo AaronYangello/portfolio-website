@@ -1,5 +1,8 @@
 const express = require('express');
 
+const walkthrough = require('./data/agent-walkthrough.json');
+const skills = require('./data/agent-skills.json');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -276,6 +279,15 @@ app.get('/', (req, res) => {
   res.render('index', { projects });
 });
 
+app.get(['/working-with-agents', '/working-with-agents/:project'], (req, res) => {
+  const activeProject = req.params.project || 'malpais';
+  if (activeProject !== 'skills' && !walkthrough.projects.some(project => project.id === activeProject)) {
+    return res.status(404).send('Walkthrough project not found.');
+  }
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.render('agent-walkthrough', { walkthrough, skills, activeProject });
+});
+
 app.get('/resume', (req, res) => {
   res.redirect('/resume.pdf');
 });
@@ -288,6 +300,6 @@ app.get('/linkedin', (req, res) => {
   res.redirect('https://linkedin.com/in/aaronyangello');
 });
 
-app.listen(PORT, () => {
-  console.log(`Portfolio available at http://localhost:${PORT}`);
+app.listen(PORT, process.env.HOST || undefined, () => {
+  console.log(`Portfolio available at http://${process.env.HOST || 'localhost'}:${PORT}`);
 });

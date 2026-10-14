@@ -1,0 +1,201 @@
+{
+  "checked": "2026-09-27",
+  "council": [
+    {
+      "id": "brief",
+      "title": "Frame the review",
+      "actor": "Coordinator",
+      "short": "One scope. One shared brief.",
+      "detail": "I give reviewers the same constraints, accepted deferrals, and selected diff. The coordinator chooses the relevant roles and runs shared validation once. Each reviewer gets a fresh context.",
+      "output": "A bounded snapshot, a curated brief, a risk map, and reusable test evidence.",
+      "rule": "Run shared validation centrally; reserve repeated checks for a specific finding that needs them."
+    },
+    {
+      "id": "specialists",
+      "title": "Look independently",
+      "actor": "Specialist agents",
+      "short": "Separate lenses. No shared findings.",
+      "detail": "Correctness, security, and tests always run. Other roles depend on the change; a full council uses all eight named specialists plus a wildcard. Reviewers work in capacity-bounded waves and cannot read each other’s findings.",
+      "output": "Independent candidate findings, not a shared consensus.",
+      "rule": "Keep reviewers’ discoveries independent until the synthesis stage."
+    },
+    {
+      "id": "packets",
+      "title": "Make claims checkable",
+      "actor": "Coordinator + schema checks",
+      "short": "Location → trigger → evidence",
+      "detail": "Each candidate needs a concrete trigger, location, evidence, and consequence. The coordinator groups likely duplicates mechanically; it does not decide which claims are true.",
+      "output": "One validated input bundle with every candidate accounted for.",
+      "rule": "Account for every candidate finding before deciding which claims hold up."
+    },
+    {
+      "id": "referee",
+      "title": "Challenge every claim",
+      "actor": "Fresh referee",
+      "short": "Accept. Merge. Dismiss.",
+      "detail": "The referee independently traces or reproduces each candidate, corrects confidence and severity, and merges shared root causes. Extra reasoning is reserved for unresolved catastrophic risks.",
+      "output": "A disposition for every candidate and only defensible findings in the report.",
+      "rule": "Treat each submitted finding as a claim to investigate."
+    },
+    {
+      "id": "report",
+      "title": "Hand off the result",
+      "actor": "Validated report → fresh agent",
+      "short": "Enough context to implement",
+      "detail": "The final report carries the constraints, accepted findings, fix direction, implementation order, and tests into a new thread. A validator checks the snapshot and disposition totals before the parent accepts it. Implementation is a subsequent task.",
+      "output": "A standalone implementation handoff with explicit remaining evidence gaps.",
+      "rule": "Give a fresh implementer the context, constraints, and acceptance checks in one report."
+    }
+  ],
+  "roles": [
+    {
+      "id": "correctness",
+      "name": "Correctness",
+      "core": true,
+      "detail": "Traces domain rules, state transitions, boundaries, and error handling.",
+      "when": "Every review."
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "core": true,
+      "detail": "Checks authentication, permissions, tenant boundaries, and attacker prerequisites.",
+      "when": "Every review."
+    },
+    {
+      "id": "tests",
+      "name": "Tests",
+      "core": true,
+      "detail": "Checks whether tests would catch meaningful regressions, including failure and permission paths.",
+      "when": "Every review."
+    },
+    {
+      "id": "maintainability",
+      "name": "Maintainability",
+      "detail": "Looks for coupling, duplicated policy, and structural choices that raise defect or change risk.",
+      "when": "Broad refactors, new abstractions, ownership changes, or high complexity.",
+      "core": false
+    },
+    {
+      "id": "systems",
+      "name": "Systems",
+      "detail": "Traces concurrency, retries, resource lifecycle, performance, deployment, and failure recovery.",
+      "when": "Async work, queues, caches, retries, runtime configuration, or operational changes.",
+      "core": false
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "detail": "Checks affected user journeys, responsive states, accessibility, focus, and navigation data loss.",
+      "when": "UI, forms, client state, browser behavior, or user journeys change.",
+      "core": false
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "detail": "Traces producers and consumers for compatibility, validation, serialization, and error contracts.",
+      "when": "Endpoints, shared types, events, public functions, or integrations change.",
+      "core": false
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "detail": "Examines transactions, constraints, migrations, tenant policies, backfills, and partial rollout.",
+      "when": "Persistence, queries, schemas, migrations, policies, or retention change.",
+      "core": false
+    },
+    {
+      "id": "wildcard",
+      "name": "Wildcard",
+      "detail": "Looks across ownership seams for unsafe composition and assumptions missed by a single lens.",
+      "when": "Cross-layer composition, multiple domains, uncertain ownership, broad impact, or a full council.",
+      "core": false
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "focused",
+      "label": "Focused logic change",
+      "roles": [
+        "correctness",
+        "security",
+        "tests"
+      ],
+      "note": "Three core reviewers. This example assumes no API, UI, data, or operational boundary changed."
+    },
+    {
+      "id": "ui",
+      "label": "Isolated UI change",
+      "roles": [
+        "correctness",
+        "security",
+        "tests",
+        "frontend"
+      ],
+      "note": "Add the frontend lens for an isolated UI change. Broader uncertainty would bring in more reviewers."
+    },
+    {
+      "id": "full",
+      "label": "Release-critical change",
+      "roles": [
+        "correctness",
+        "security",
+        "tests",
+        "maintainability",
+        "systems",
+        "frontend",
+        "api",
+        "data",
+        "wildcard"
+      ],
+      "note": "All eight named specialists plus a wildcard. The referee joins after discovery, when synthesis is needed."
+    }
+  ],
+  "ux": [
+    {
+      "id": "prepare",
+      "title": "Scope & prepare",
+      "actor": "Agent",
+      "short": "Product rules + a usable live app",
+      "detail": "The agent reads the actual diff, product principles, and prior approvals. It prepares the real route with representative local synthetic data, preserving unrelated work.",
+      "output": "A known surface, scenario, and review boundary.",
+      "rule": "Start from the agreed surface, product constraints, and a usable running app."
+    },
+    {
+      "id": "exercise",
+      "title": "Inspect, fix & test",
+      "actor": "Agent",
+      "short": "The interaction must work",
+      "detail": "The agent fixes obvious blockers within scope and exercises the real interaction. If the feature saves data, it checks both the visible result and the durable state. Focused tests are proportional to the change.",
+      "output": "A working interaction and evidence of its behavior.",
+      "rule": "Check the real behavior as well as the appearance."
+    },
+    {
+      "id": "capture",
+      "title": "Show the evidence",
+      "actor": "Agent",
+      "short": "One surface, relevant variants",
+      "detail": "Capture the state the user needs to judge. Check responsive behavior, focus, overflow, and state preservation. Use the project’s review sizes; default conventions cover desktop, tablet, and phone.",
+      "output": "A small, labeled evidence set tied to the scenario.",
+      "rule": "Show evidence from the relevant states and viewport sizes."
+    },
+    {
+      "id": "feedback",
+      "title": "Make the product call",
+      "actor": "Aaron",
+      "short": "Revise ↶ or approve →",
+      "detail": "I judge the task, language, consequences, and next action. Feedback returns to implementation and verification. The agent recaptures only affected evidence before bringing the surface back.",
+      "output": "A concrete change request or an explicit approval of the reviewed surface.",
+      "rule": "Record the human’s decision and keep revisions within the agreed scope."
+    },
+    {
+      "id": "record",
+      "title": "Keep the decision",
+      "actor": "Agent + durable tracker",
+      "short": "Approval survives the next thread",
+      "detail": "The agent records approval in the existing tracker or working notes, preserves the accepted state, and moves to the next in-scope surface. Deferred work and verification gaps remain visible.",
+      "output": "A resumable record of what is approved, deferred, and still unproven.",
+      "rule": "Preserve approved work and identify what remains deferred or unverified."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<%
+const media = '/media/agents/';
+function dateLabel(date) { return date ? new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric', timeZone:'UTC' }) : 'Repository record'; }
+%>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Aaron Yangello directs, challenges, and verifies AI agents. Workflow examples and evidence from Malpais, Projection Mapper, and Beacon.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111318">
+  <title>How I work with agents — Aaron Yangello</title>
+  <link rel="icon" href="/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/agent-walkthrough.css">
+  <link rel="stylesheet" href="/css/agent-skills.css">
+  <script src="/js/agent-walkthrough.js" defer></script>
+  <script src="/js/agent-skills.js" defer></script>
+</head>
+<body class="walkthrough-page">
+  <a class="skip-link" href="#walkthrough">Skip to walkthrough</a>
+  <header class="walk-header">
+    <a class="walk-brand" href="/" aria-label="Aaron Yangello, portfolio home"><span class="brand-mark">AY</span><span>Aaron Yangello</span></a>
+    <nav aria-label="Portfolio navigation"><a href="/">Portfolio <span aria-hidden="true">↗</span></a><a href="/resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="walkthrough" class="walk-shell">
+    <section class="walk-intro" aria-labelledby="walk-title">
+      <div><p class="section-kicker">Working with agents / 2026</p><h1 id="walk-title">How I work with agents.</h1><p class="walk-deck">The decisions I make, the direction I give, and how I check the result.</p></div>
+      <div class="route-note"><span>Three projects. Two reusable skills. One Designer agent.</span><p>Working decisions and the evidence behind them.</p></div>
+    </section>
+    <nav class="project-tabs" aria-label="Walkthrough sections">
+      <% walkthrough.projects.forEach(project => { %>
+        <a href="/working-with-agents/<%= project.id %>" data-project-link="<%= project.id %>" <%- activeProject === project.id ? 'aria-current="page"' : '' %>><span class="tab-number"><%= project.number %></span><span><%= project.name %></span><span class="tab-lens"><%= project.lens %></span></a>
+      <% }) %>
+      <a href="/working-with-agents/skills" data-project-link="skills" <%- activeProject === 'skills' ? 'aria-current="page"' : '' %>><span class="tab-number">04</span><span>Skills & agents</span></a>
+    </nav>
+    <% walkthrough.projects.forEach((project, projectIndex) => { %>
+    <section class="project-panel" id="project-<%= project.id %>" data-project="<%= project.id %>" aria-labelledby="title-<%= project.id %>" <%- activeProject !== project.id ? 'hidden' : '' %>>
+      <header class="project-brief">
+        <div class="project-copy"><p class="project-meta"><%= project.lens %></p><h2 id="title-<%= project.id %>"><%= project.intro %></h2><p><%= project.context %></p></div>
+        <button class="context-preview" type="button" data-context="<%= project.id %>" aria-label="Open product context for <%= project.name %>">
+          <img src="<%= media + (project.contextMedia.poster || project.contextMedia.src) %>" alt="" loading="lazy" width="480" height="270">
+          <span><span aria-hidden="true"><%= project.contextMedia.type === 'video' ? '▶' : '↗' %></span> Product context <small><%= project.contextMedia.type === 'video' ? 'Brief clip' : 'Design mock' %></small></span>
+        </button>
+      </header>
+      <div class="claim-toolbar"><button type="button" class="plain-button" data-collapse="<%= project.id %>">Collapse all <span aria-hidden="true">−</span></button></div>
+      <div class="claims">
+      <% project.claims.forEach((claim, claimIndex) => { const v = claim.visual; %>
+        <details class="claim" id="<%= project.id %>-<%= claim.id %>" data-claim <%- claimIndex === 0 ? 'open' : '' %>>
+          <summary><span class="claim-number"><%= project.number %>.<%= claimIndex + 1 %></span><span class="claim-heading"><h3><%= claim.title %></h3><span class="claim-evidence"><%= claim.evidence %></span></span><span class="claim-toggle" aria-hidden="true"></span></summary>
+          <div class="claim-body">
+            <div class="claim-intro"><p class="claim-summary"><span>What’s happening</span><%= claim.summary %></p><p class="claim-point"><span>The point</span><%= claim.point %></p></div>
+            <div class="evidence-layout">
+              <div class="conversation"><div class="column-label">Working decisions <span>Paraphrased from project records</span></div>
+                <% claim.decisions.forEach((decision, decisionIndex) => { %>
+                <% if (decisionIndex > 0) { %><div class="conversation-gap" role="note"><span aria-hidden="true">···</span><span>Next recorded decision</span><span aria-hidden="true">···</span></div><% } %>
+                <figure class="utterance <%= decision.speaker === 'My direction' ? 'utterance-aaron' : 'utterance-agent' %>">
+                  <figcaption><span class="speaker"><span class="speaker-monogram" aria-hidden="true"><%= decision.speaker === 'My direction' ? 'AY' : 'A' %></span><%= decision.speaker %></span><span class="quote-date"><%= dateLabel(decision.date) %></span></figcaption>
+                  <p class="decision-text"><%= decision.text %></p>
+                </figure>
+                <% }) %>
+              </div>
+              <aside class="evidence-artifact" aria-label="Supporting evidence for <%= claim.title %>">
+                <div class="column-label">Supporting evidence</div>
+                <h4><%= v.title %></h4>
+                <% if (v.type === 'sequence') { %>
+                  <ol class="proof-sequence"><% v.steps.forEach((step, i) => { %><li><span class="sequence-index"><%= i+1 %></span><div><strong><%= step.title %></strong><p><%= step.detail %></p></div></li><% }) %></ol>
+                <% } else if (v.type === 'image') { %>
+                  <button type="button" class="evidence-image" data-image="<%= media + v.src %>" data-caption="<%= v.caption %>"><img src="<%= media + v.src %>" alt="<%= v.alt %>" loading="lazy"><span>Enlarge image <span aria-hidden="true">↗</span></span></button>
+                  <% if (v.note) { %><p class="accepted-copy"><%= v.note %></p><% } %>
+                <% } else if (v.type === 'video') { %>
+                  <video class="proof-video" controls playsinline preload="metadata" poster="<%= media + v.poster %>"><source src="<%= media + v.src %>" type="video/mp4"><track kind="captions" label="English" srclang="en" src="<%= media + v.captions %>" default></video>
+                  <ol class="video-beats"><% v.steps.forEach(step => { %><li><%= step %></li><% }) %></ol>
+                <% } else if (v.type === 'council') { %>
+                  <div class="council-map"><% v.stages.forEach((step,i) => { %><div class="council-stage"><span><%= String(i+1).padStart(2,'0') %></span><div><strong><%= step.name %></strong><p><%= step.detail %></p></div></div><% }) %></div>
+
+                <% } else if (v.type === 'receipt') { %>
+                  <dl class="receipt"><% v.rows.forEach(row => { %><div><dt><%= row.label %></dt><dd><strong><%= row.value %></strong><p><%= row.detail %></p></dd></div><% }) %></dl>
+                <% } else if (v.type === 'roles') { %>
+                  <dl class="agent-roles"><% v.roles.forEach(role => { %><div><dt><%= role.name %></dt><dd><strong><%= role.role %></strong><p><%= role.detail %></p></dd></div><% }) %></dl>
+                <% } else if (v.type === 'performance') { %>
+                  <div class="render-path" aria-label="Preview leaves the render loop"><% v.diagram.forEach((label,i) => { %><span><%= label %></span><% if(i<v.diagram.length-1) { %><span aria-hidden="true">↓</span><% } %><% }) %></div>
+                  <pre class="code-diff" aria-label="Representative implementation change"><code><span class="diff-remove">− <%= v.codeBefore %></span>
+<span class="diff-add">+ <%= v.codeAfter %></span></code></pre>
+                  <dl class="device-metrics"><% v.metrics.forEach(metric => { %><div><dt><%= metric[1] %></dt><dd><%= metric[0] %></dd></div><% }) %></dl>
+                <% } else if (v.type === 'authority') { %>
+                  <ol class="authority-list"><% v.levels.forEach((level,i) => { %><li><span><%= i+1 %></span><div><strong><%= level.name %></strong><p><%= level.detail %></p></div></li><% }) %></ol>
+                  <div class="decision-change"><span>Decision history stays legible</span><p><del><%= v.decision.before %></del></p><p><strong><%= v.decision.after %></strong></p></div>
+                <% } else if (v.type === 'experiment') { %>
+                  <div class="experiment-brief"><span class="artifact-label">The architecture question</span><p><%= v.question %></p><span class="artifact-label">Written rejection criterion</span><blockquote><%= v.reject %></blockquote></div>
+                  <div class="experiment-photo"><button type="button" data-image="<%= media + v.image %>" data-caption="<%= v.caption %>"><img src="<%= media + v.image %>" alt="<%= v.alt %>" loading="lazy"><span>Simulator evidence ↗</span></button></div>
+                  <dl class="evidence-gates"><% v.gates.forEach(gate => { %><div><dt><%= gate[0] %></dt><dd><%= gate[1] %></dd></div><% }) %></dl>
+                <% } %>
+                <% if (v.artifact) { %><div class="artifact-register"><p class="artifact-label"><%= v.artifact.name %></p><dl><% v.artifact.rows.forEach(row => { %><div><dt><%= row[0] %></dt><dd><%= row[1] %></dd></div><% }) %></dl></div><% } %>
+                <p class="visual-caption"><%= v.caption %></p>
+              </aside>
+            </div>
+            <div class="claim-result"><span>What this establishes</span><p><%= claim.result %></p></div>
+            <details class="source-notes"><summary>Evidence & limits <span aria-hidden="true">+</span></summary><div><p class="evidence-limit"><%= claim.limit %></p><p><%= claim.record %></p></div></details>
+          </div>
+        </details>
+      <% }) %>
+      </div>
+      <footer class="project-footer"><p><span><%= project.number %> / 03</span> <%= project.name %></p><% if(projectIndex<walkthrough.projects.length-1) { const next = walkthrough.projects[projectIndex+1]; %><a href="/working-with-agents/<%= next.id %>" data-project-link="<%= next.id %>">Next: <%= next.name %> <span aria-hidden="true">→</span></a><% } else { %><a href="/working-with-agents/skills" data-project-link="skills">Next: Skills & agents <span aria-hidden="true">→</span></a><% } %></footer>
+    </section>
+    <% }) %>
+    <%- include('partials/agent-skills', { skills, activeProject }) %>
+    <footer class="walk-footer"><p>Aaron Yangello / Working with agents</p><p>Working sessions are paraphrased. Historical reports, diagrams, and observed artifacts are labeled separately.</p></footer>
+  </main>
+  <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-dialog-title"><div class="dialog-heading"><h2 id="media-dialog-title">Supporting evidence</h2><button type="button" data-close-dialog aria-label="Close media">Close <span aria-hidden="true">×</span></button></div><div id="media-dialog-content"></div><p id="media-dialog-caption"></p></dialog>
+  <% walkthrough.projects.forEach(project => { %><template id="context-<%= project.id %>"><% if(project.contextMedia.type === 'video') { %><video controls playsinline preload="metadata" poster="<%= media + project.contextMedia.poster %>"><source src="<%= media + project.contextMedia.src %>" type="video/mp4"></video><% } else { %><img src="<%= media + project.contextMedia.src %>" alt="Beacon sharing and permissions design mock"><% } %><p data-context-caption><%= project.contextMedia.caption %></p></template><% }) %>
+  <noscript><p class="no-script-note">Project links and claim sections work without JavaScript.</p></noscript>
+</body>
+</html>

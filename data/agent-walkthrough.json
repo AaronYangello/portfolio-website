@@ -1,0 +1,517 @@
+{
+  "title": "How I work with agents",
+  "projects": [
+    {
+      "id": "malpais",
+      "name": "Malpais",
+      "number": "01",
+      "lens": "Inherited complexity",
+      "intro": "Taking responsibility for a complex inherited codebase.",
+      "context": "A fleet-maintenance platform for mechanics, managers, and administrators across multiple shops.",
+      "contextMedia": {
+        "type": "video",
+        "src": "malpais-context.mp4",
+        "poster": "malpais-context.jpg",
+        "caption": "Product context only · Excerpt of actual local app footage with synthetic data. The isolated recording copy included local fixes; it was not the deployed beta."
+      },
+      "claims": [
+        {
+          "id": "audit-to-plan",
+          "title": "I turn a broad audit into work an agent can execute.",
+          "summary": "An inherited fleet-maintenance codebase needed a security and correctness audit. I asked for implementation plans that future agents could use, a register of checks still needing proof, and a dashboard that showed me the next decision.",
+          "point": "I define the risks to investigate, require agent-ready plans, and make the remaining evidence and my next review decision visible.",
+          "evidence": "Security / correctness audit → agent-ready plans → my review dashboard",
+          "visual": {
+            "type": "sequence",
+            "title": "A task with an evidence contract",
+            "steps": [
+              {
+                "title": "Investigate",
+                "detail": "Identify the risk and the affected behavior."
+              },
+              {
+                "title": "Plan",
+                "detail": "Give an agent a bounded task and its acceptance criteria."
+              },
+              {
+                "title": "Verify",
+                "detail": "Keep completed checks and missing evidence distinct."
+              },
+              {
+                "title": "Review",
+                "detail": "Make the next human decision visible."
+              }
+            ],
+            "caption": "Workflow summary reconstructed from the historical audit process."
+          },
+          "limit": "The original audit was primarily source review. Its test register records missing runtime proof; the audit itself is not a penetration-test pass. This workflow diagram does not establish current release readiness.",
+          "result": "The historical records contain bounded plans, a testing register, and a review dashboard. The diagram explains how I coordinated the work.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Break the broad audit into bounded implementation plans, each with enough context for a fresh agent to act.",
+              "date": "2026-07-14"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Keep a separate register of checks that still need runtime evidence.",
+              "date": "2026-07-14"
+            },
+            {
+              "speaker": "Agent response",
+              "text": "Use those checks as acceptance criteria so a code change does not stand in for proof that the risk is resolved.",
+              "date": "2026-07-14"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Make the next task, its evidence, and the decision I need to make visible at a glance.",
+              "date": "2026-07-19"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        },
+        {
+          "id": "product-judgment",
+          "title": "I give agents product principles—and challenge the details.",
+          "summary": "We established design principles for Malpais frontend work: put ease of use and reliability first, minimize the mechanic’s time at the computer, and reuse patterns so familiar interactions carry across pages. The later dashboard wording exchange shows those principles guiding a specific decision.",
+          "point": "These recorded principles act as guardrails for any agent working on the frontend. I ask agents to judge each change against the mechanic’s workflow, keep shared behavior consistent, and make a clear case for exceptions rather than following my wording blindly.",
+          "evidence": "My design principle → a concrete UX decision → implemented wording",
+          "visual": {
+            "type": "image",
+            "src": "malpais-empty-state.png",
+            "alt": "Historical Malpais empty dashboard with a context banner and highlighted shop selector.",
+            "title": "The screen behind the wording decision",
+            "caption": "Actual synthetic-fixture capture. This is the intermediate wording, before the final correction.",
+            "note": "Accepted wording: “Choose one or more shops to view dashboard data.”"
+          },
+          "limit": "The image preserves the intermediate state; the later transcript reports the wording change and 14 focused tests. No user time-saving study was run.",
+          "result": "The principle became shared product guidance. The review process later became the portable frontend-ux-review skill.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Prioritize the mechanic’s ease of use and reliability. Keep familiar behavior consistent across screens and make exceptions only where they add value.",
+              "date": "2026-08-02"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Judge the wording from the mechanic’s point of view, and challenge my suggestion if another version is clearer.",
+              "date": "2026-08-17"
+            },
+            {
+              "speaker": "Historical agent report",
+              "text": "The banner was revised to ask users to choose one or more shops before viewing dashboard data.",
+              "date": "2026-08-17"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        },
+        {
+          "id": "review-the-review",
+          "title": "I evaluate the review system, then remove waste deliberately.",
+          "summary": "I designed a multi-agent review council, then questioned whether its review process was wasting effort. An agent challenged my suggestion to share findings during discovery, and I refined the referee’s handoff for a fresh implementation thread.",
+          "point": "I ask where review cost goes, invite criticism of my own ideas, and protect independent discovery while improving handoffs and validation.",
+          "evidence": "Design a council → test it → question the cost → assess later runs",
+          "visual": {
+            "type": "council",
+            "title": "Keep discovery independent",
+            "caption": "Workflow reconstructed from the skill and its revision conversations.",
+            "stages": [
+              {
+                "name": "Blind specialists",
+                "detail": "Separate lenses; fresh contexts"
+              },
+              {
+                "name": "Evidence packets",
+                "detail": "Compact findings; shared test results"
+              },
+              {
+                "name": "Referee",
+                "detail": "Validate, merge, dismiss, set severity"
+              },
+              {
+                "name": "Fresh implementation",
+                "detail": "One standalone report with acceptance tests"
+              }
+            ]
+          },
+          "limit": "The workflow is reconstructed from historical skill definitions and revision records. It does not establish equal defect recall or a measured cost saving.",
+          "result": "The revised skill uses bounded context, risk-based reviewer selection, centralized validation, and an implementation-ready referee report.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Have a referee validate uncertain findings, combine duplicates, and check severity after the independent reviews finish.",
+              "date": "2026-07-20"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Revisit the review process’s cost. Could narrower handoffs or a different sequence reduce repeated work?",
+              "date": "2026-07-26"
+            },
+            {
+              "speaker": "Agent response",
+              "text": "Sharing findings during discovery could anchor later reviewers. Keep discovery independent and consolidate evidence afterward.",
+              "date": "2026-07-26"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Make the final report self-contained enough for a fresh agent to implement the accepted findings.",
+              "date": "2026-07-26"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        },
+        {
+          "id": "durable-handoffs",
+          "title": "I make the next action survive a fresh agent thread.",
+          "summary": "A manual UX audit had many flows to inspect and fix. I asked for a durable board that lets a new agent pick up the next action, then simplified the process into a repeatable implement-and-verify loop.",
+          "point": "I move workflow state into a durable tracker, simplify the control flow, and preserve incomplete evidence instead of making “done” hide it.",
+          "evidence": "Fresh-thread requirement → simpler loop → durable tracker",
+          "visual": {
+            "type": "receipt",
+            "title": "What the tracker preserves",
+            "rows": [
+              {
+                "label": "Flow",
+                "value": "A stable identity",
+                "detail": "The same flow can be resumed in a fresh thread."
+              },
+              {
+                "label": "Evidence",
+                "value": "Checks and limitations",
+                "detail": "An incomplete check stays visible alongside completed work."
+              },
+              {
+                "label": "Next action",
+                "value": "A concrete instruction",
+                "detail": "The next agent can continue from the recorded state."
+              }
+            ],
+            "caption": "Summary of the historical tracker’s fields."
+          },
+          "limit": "This describes the early UX tracker, distinct from the audit review dashboard. The field summary explains the recorded workflow; it does not rerun historical tests.",
+          "result": "The board retains flow identity, revision, evidence, and the next instruction. A new agent can resume from that record.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Put the next action in a durable tracker so a fresh thread can continue without asking me to reconstruct the workflow.",
+              "date": "2026-08-02"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Combine the stages into one action per flow, with an implement-and-verify loop until the result is satisfactory.",
+              "date": "2026-08-04"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        }
+      ]
+    },
+    {
+      "id": "projection",
+      "name": "Projection Mapper",
+      "number": "02",
+      "lens": "Zero to one",
+      "intro": "From an open-ended idea to a measured hardware system.",
+      "context": "A configurable show engine that maps media across surfaces and runs playback on a Raspberry Pi.",
+      "contextMedia": {
+        "type": "video",
+        "src": "projection-context.mp4",
+        "poster": "projection-mapping.png",
+        "caption": "Product context only · Excerpt of the real Mac application. Local native renderer; no physical projector or Pi deployment shown."
+      },
+      "claims": [
+        {
+          "id": "specify-before-build",
+          "title": "I turn an installation idea into a reusable specification.",
+          "summary": "I started with an installation idea and asked what decisions were still missing. The resulting specification made projector and screen setup configurable and gave an implementation agent a runnable first milestone.",
+          "point": "I use discovery to expose missing decisions, generalize the design beyond one display, and give the implementation agent a self-contained, runnable first milestone.",
+          "evidence": "Discovery questions → generic specification → explicit implementation contract",
+          "visual": {
+            "type": "sequence",
+            "title": "A handoff with a definition of done",
+            "steps": [
+              {
+                "title": "Discover",
+                "detail": "Projectors, surfaces, playback, constraints"
+              },
+              {
+                "title": "Generalize",
+                "detail": "Configurable layout; reusable concepts"
+              },
+              {
+                "title": "Specify",
+                "detail": "Comprehensive spec for a fresh agent"
+              },
+              {
+                "title": "Demonstrate",
+                "detail": "Runnable Prototype Zero"
+              }
+            ],
+            "caption": "Written ChatGPT discovery and the Codex implementation prompt.",
+            "artifact": {
+              "name": "First milestone · agent report",
+              "rows": [
+                [
+                  "40",
+                  "Tests, including native GPU pixel checks"
+                ],
+                [
+                  "Mac",
+                  "Local renderer and UI running"
+                ],
+                [
+                  "Pi",
+                  "Hardware behavior still unverified at this stage"
+                ]
+              ]
+            }
+          },
+          "limit": "The recovered source is written discovery, not the missing voice recording. The first milestone’s runtime evidence was on the Mac.",
+          "result": "The specification became a running configurable prototype, with hardware qualification left as separate work.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Use discovery to identify the decisions that still need answers.",
+              "date": "2026-09-18"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Make projector and screen setup configurable, with an intuitive interface and no hard-coded installation layout.",
+              "date": "2026-09-18"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Give a fresh implementation agent the complete specification, a runnable first milestone, and explicit verification requirements.",
+              "date": "2026-09-18"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        },
+        {
+          "id": "assign-and-consult",
+          "title": "I assign distinct roles and ask for a second opinion.",
+          "summary": "A proposed rendering architecture needed both a feasibility judgment and a clear handoff. I asked one agent to capture the decisions for a fresh implementer and brought another agent into the Pi diagnosis before changing the repository.",
+          "point": "I separate implementation, design consultation, and on-device diagnosis. I require the handoff to carry the decisions and evidence, rather than relying on a long shared conversation.",
+          "evidence": "Hardware tradeoff → fresh implementation brief → peer review of diagnosis",
+          "visual": {
+            "type": "roles",
+            "title": "Responsibilities, not just model names",
+            "roles": [
+              {
+                "name": "Astra",
+                "role": "End-to-end implementation",
+                "detail": "Implement the full specification; keep milestones runnable."
+              },
+              {
+                "name": "Sol",
+                "role": "Consultation and development",
+                "detail": "Question feasibility, plan the Mac-build/Pi-playback tradeoff, review proposed fixes."
+              },
+              {
+                "name": "Terra",
+                "role": "On-device diagnosis",
+                "detail": "Inspect the Pi, report the baseline, and prepare concerns for review."
+              }
+            ],
+            "caption": "Roles supported by conversation and model metadata."
+          },
+          "limit": "This demonstrates how the work was assigned. It is not a comparative benchmark of the models.",
+          "result": "The architecture moved toward compiling on the Mac and delivering playback to the Pi, with an explicit review handoff.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Investigate feasibility candidly; be willing to drop an approach that is unlikely to work.",
+              "date": "2026-09-18"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Carry the architecture decisions into a comprehensive implementation handoff that assumes no prior conversation context.",
+              "date": "2026-09-18"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Separate repository changes from project configuration, and get a second opinion on the proposed device fixes.",
+              "date": "2026-09-19"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        },
+        {
+          "id": "measure-the-system",
+          "title": "I ask for measurements before accepting an optimization.",
+          "summary": "The live preview appeared to burden the Pi renderer. I asked for root-cause investigation, allowed a lower preview rate, then required metrics and a sustained device report after the change.",
+          "point": "I define the experience that must survive, allow explicit tradeoffs, and ask for instrumentation so the result can be checked after deployment.",
+          "evidence": "Confirm the cause → preserve preview → instrument → check sustained behavior",
+          "visual": {
+            "type": "performance",
+            "title": "What was checked on the Pi",
+            "diagram": [
+              "Render loop",
+              "Bounded preview queue",
+              "Background JPEG worker"
+            ],
+            "metrics": [
+              [
+                "3840 × 2160",
+                "Output at 30 Hz"
+              ],
+              [
+                "30.57 FPS",
+                "Reported 30-second average"
+              ],
+              [
+                "2 h 08 min",
+                "Continuous runtime"
+              ],
+              [
+                "0",
+                "Dropped / pending previews"
+              ]
+            ],
+            "caption": "Historical Pi report, September 19. Preview was 480 × 270; no throttling reported.",
+            "codeBefore": "bridge.preview(engine.jpeg())",
+            "codeAfter": "encoder.submit(*engine.preview_frame())"
+          },
+          "limit": "Configuration and code both changed. These measurements do not establish a controlled 2× speedup or physical four-projector acceptance.",
+          "result": "The implementation rate-limited capture and moved JPEG encoding off the render loop; the later report checked sustained operation.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Investigate the cause of the slowdown before committing to a fix. A lower render rate is an acceptable tradeoff.",
+              "date": "2026-09-19"
+            },
+            {
+              "speaker": "My direction",
+              "text": "Preserve live preview, even at a lower rate or resolution, and instrument the change so its effect can be checked.",
+              "date": "2026-09-19"
+            },
+            {
+              "speaker": "Historical agent report",
+              "text": "The later device report described more than two hours of continuous runtime without a restart or configuration change.",
+              "date": "2026-09-19"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        }
+      ]
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon",
+      "number": "03",
+      "lens": "Unfamiliar territory",
+      "intro": "Make the unknowns explicit before they become architecture.",
+      "context": "An iOS research prototype for finding trusted people through consent-aware location sharing and directional AR.",
+      "contextMedia": {
+        "type": "image",
+        "src": "beacon-sharing-design.png",
+        "caption": "Product context only · a design mock for sharing and permissions, not an implemented or field-tested screen."
+      },
+      "claims": [
+        {
+          "id": "context-with-authority",
+          "title": "I give agents a hierarchy of truth, not a pile of documents.",
+          "summary": "Beacon’s planning documents contained decisions from different stages of the project. I gave agents an authority order for resolving conflicts and recorded when a newer sharing decision superseded an older one.",
+          "point": "I separate current requirements from vision, research, and historical rationale, then explicitly resolve decisions that changed.",
+          "evidence": "Authority order → superseded decision → conflict-reconciliation instruction",
+          "visual": {
+            "type": "authority",
+            "title": "Context has different jobs",
+            "levels": [
+              {
+                "name": "Current summary",
+                "detail": "Cross-cutting decisions and handoff"
+              },
+              {
+                "name": "Topical decisions",
+                "detail": "Current requirements for each domain"
+              },
+              {
+                "name": "Decision log",
+                "detail": "Rationale, answers, and superseded choices"
+              },
+              {
+                "name": "Original vision",
+                "detail": "Long-term inspiration, not the V1 spec"
+              },
+              {
+                "name": "Research brief",
+                "detail": "Risks and possibilities, not product decisions"
+              }
+            ],
+            "caption": "Reconstructed from the repository’s documented authority order.",
+            "decision": {
+              "before": "Earlier · reciprocal sharing",
+              "after": "Revised · independent outbound consent"
+            }
+          },
+          "limit": "This is a documented context system, not a demonstrated knowledge graph. Early decisions are preserved in repository records where original chat is unavailable.",
+          "result": "An old answer is explicitly superseded, so a fresh agent can distinguish today’s requirement from yesterday’s rationale.",
+          "decisions": [
+            {
+              "speaker": "My direction",
+              "text": "Resolve conflicts against current requirements, repository records, and freshly observed device behavior. Recollection should not override stronger evidence.",
+              "date": "2026-08-28"
+            },
+            {
+              "speaker": "Project guidance",
+              "text": "A newer decision replaced reciprocal sharing with independent control of each person’s outbound sharing and expiration.",
+              "date": ""
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        },
+        {
+          "id": "test-unknowns",
+          "title": "I use experiments to make unfamiliar territory tractable.",
+          "summary": "Beacon had unfamiliar technical and device questions. I used bounded experiments with explicit decisions, asked the agent to make local simulator progress, and left physical-device checks visible for later verification.",
+          "point": "I turn architectural unknowns into bounded experiments with rejection criteria, keep progressing locally, and retain the device checks I cannot yet prove.",
+          "evidence": "Explicit risk → adopt/revise/reject gate → honest completion boundary",
+          "visual": {
+            "type": "experiment",
+            "title": "A result can reject the approach",
+            "question": "Can the shared shell support reliable native AR behavior?",
+            "reject": "Reconsider the shared shell if the boundary makes AR lifecycle behavior or native debugging unreliable.",
+            "image": "beacon-simulator.png",
+            "alt": "Beacon simulator evidence of a paused sharing state.",
+            "caption": "Actual simulator capture. It does not establish field accuracy or battery behavior.",
+            "gates": [
+              [
+                "Local feasibility",
+                "Completed in the selected report"
+              ],
+              [
+                "Physical iPhone",
+                "Field, lifecycle, accessibility, battery still open"
+              ],
+              [
+                "Hosted behavior",
+                "Cloud, HTTPS, email still open"
+              ]
+            ]
+          },
+          "limit": "Beacon remains a prototype. Database and simulator checks do not establish physical-device or field qualification.",
+          "result": "The handoff preserves both the completed local work and the evidence needed to decide the next step.",
+          "decisions": [
+            {
+              "speaker": "Project guidance",
+              "text": "Bound each experiment around an architecture question and record an adopt, revise, or reject decision with the available evidence.",
+              "date": ""
+            },
+            {
+              "speaker": "My direction",
+              "text": "Make useful progress with local tools and simulators, while recording checks that need a physical phone.",
+              "date": "2026-09-06"
+            },
+            {
+              "speaker": "Historical agent report",
+              "text": "The checkpoint distinguished completed local feasibility work from the still-incomplete overall stage.",
+              "date": "2026-09-07"
+            }
+          ],
+          "record": "Paraphrased from historical working sessions and project records; supporting media and evidence limits are labeled separately."
+        }
+      ]
+    }
+  ]
+}
