@@ -1,0 +1,44 @@
+        <div class="featured-grid">
+          <% projects.filter((project) => project.featured).forEach((project, index) => { %>
+            <article class="featured-card featured-card-<%= index + 1 %> reveal-card">
+              <div class="card-topline">
+                <span><%= project.contextLabel %></span>
+                <span><%= project.year %></span>
+              </div>
+              <div class="card-visual <%= project.visualLabel ? 'card-visual-brand' : (project.image ? '' : 'card-visual-type') %>">
+                <% if (project.visualLabel) { %>
+                  <span class="card-brand-stripe" aria-hidden="true"></span>
+                  <span class="card-brand-logo"><img src="<%= project.image %>" alt="" loading="lazy"></span>
+                  <span class="card-brand-accent" aria-hidden="true"></span>
+                  <span class="card-brand-label"><%= project.visualLabel %></span>
+                <% } else if (project.image) { %>
+                  <img src="<%= project.image %>" alt="" loading="lazy">
+                <% } else { %>
+                  <span aria-hidden="true"><%= project.name.charAt(0) %></span>
+                <% } %>
+              </div>
+              <div class="card-copy">
+                <div class="card-title-row">
+                  <% if (project.inProgress) { %>
+                    <% const titleParts = project.name.split(' '); %>
+                    <% const titleTail = titleParts.pop(); %>
+                    <h3>
+                      <% if (titleParts.length) { %><%= titleParts.join(' ') %> <% } %><span class="title-tail"><%= titleTail %><span class="status-pill">In progress</span></span>
+                    </h3>
+                  <% } else { %>
+                    <h3><%= project.name %></h3>
+                  <% } %>
+                </div>
+                <p><%= project.summary %></p>
+                <ul class="tech-list" aria-label="Technologies">
+                  <% project.technologies.forEach((technology) => { %><li><%= technology %></li><% }) %>
+                </ul>
+                <div class="card-links">
+                  <% if (project.evidenceUrl) { %><a href="<%= project.evidenceUrl %>">Decisions &amp; evidence <span aria-hidden="true">↗</span></a><% } %>
+                  <% if (project.repoUrl) { %><a href="<%= project.repoUrl %>" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a><% } %>
+                  <% if (project.demoUrl) { %><a href="<%= project.demoUrl %>" target="_blank" rel="noopener">Watch demo <span aria-hidden="true">▶</span></a><% } %>
+                </div>
+              </div>
+            </article>
+          <% }) %>
+        </div>

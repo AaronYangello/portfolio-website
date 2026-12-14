@@ -9,6 +9,11 @@ const PORT = process.env.PORT || 3000;
 const projects = [
   {
     name: 'Enterprise Fleet CMMS',
+    previewSummary: 'Work orders, inspections, and compliance across multiple shops.',
+    contextLabel: 'Independent build · In development',
+    engineeringNote: 'Turning an inherited codebase into bounded audit plans, shared product principles, and a durable implementation workflow.',
+    evidenceNote: 'Historical audit plans and a working review dashboard; source review is not a penetration-test pass.',
+    evidenceUrl: '/working-with-agents/malpais#malpais-audit-to-plan',
     summary: 'A multi-shop maintenance operations platform that connects work orders, inspections, parts, labor, accounting, and compliance in one role-scoped system for technicians, managers, and administrators.',
     image: '/img/malpais-mark.webp',
     visualLabel: 'Assets · Maintenance · Service',
@@ -22,6 +27,11 @@ const projects = [
   },
   {
     name: 'Projection Show Engine',
+    previewSummary: 'A configurable engine for mapping video, light, and sound onto physical spaces.',
+    contextLabel: 'Independent build · Hardware & software',
+    engineeringNote: 'Decoupling preview capture and JPEG encoding from the render loop through a bounded queue.',
+    evidenceNote: 'Historical Pi report: a 30.57 FPS 30-second average and a separate 2 h 08 min runtime check. Configuration also changed; physical projector acceptance is separate.',
+    evidenceUrl: '/working-with-agents/projection#projection-measure-the-system',
     summary: 'A configuration-driven show engine for mapping native GPU-rendered media across surfaces, with timeline authoring, live calibration, and Raspberry Pi deployment.',
     image: '/img/projection-show-engine-project-v3.webp',
     repoUrl: 'https://github.com/AaronYangello/projection-mapper',
@@ -34,6 +44,11 @@ const projects = [
   },
   {
     name: 'YNot YNAB',
+    previewSummary: 'Receipt capture, financial reports, and return matching inside YNAB.',
+    contextLabel: 'Independent build · Browser extension',
+    engineeringNote: 'Integrating receipt capture, split transactions, and return matching into an existing financial workflow.',
+    evidenceNote: 'Public source code for the extension and its integrations.',
+    evidenceUrl: '',
     summary: 'A Chrome extension that adds clearer planning, financial reports, retailer receipt capture, split transactions, and automated return matching to YNAB.',
     image: '/img/ynot-ynab-project-v2.webp',
     repoUrl: 'https://github.com/AaronYangello/ynot-ynab',
@@ -46,6 +61,11 @@ const projects = [
   },
   {
     name: 'Beacon',
+    previewSummary: 'A research prototype for consent-aware location sharing with friends and family.',
+    contextLabel: 'Independent build · Research prototype',
+    engineeringNote: 'Making consent and requirements authority explicit while testing unfamiliar device capabilities with bounded experiments.',
+    evidenceNote: 'Design and simulator artifacts; physical-device and field qualification remain separate.',
+    evidenceUrl: '/working-with-agents/beacon#beacon-test-unknowns',
     summary: 'A privacy-first iOS research prototype for finding trusted friends and family in crowded spaces through consent-aware location sharing and directional AR.',
     image: '/img/beacon-project.webp',
     repoUrl: '',
@@ -77,7 +97,7 @@ const projects = [
     technologies: ['Python', 'Systems Integration'],
     category: 'systems',
     year: '2024',
-    featured: true,
+    featured: false,
     inProgress: false,
   },
   {
@@ -113,7 +133,7 @@ const projects = [
     technologies: ['MATLAB', 'Python', 'Signal Processing'],
     category: 'ai-data',
     year: '2016',
-    featured: true,
+    featured: false,
     inProgress: false,
   },
   {
@@ -277,6 +297,10 @@ app.use(express.static('public'));
 
 app.get('/', (req, res) => {
   res.render('index', { projects });
+});
+
+app.get('/work', (req, res) => {
+  res.redirect(301, '/#work');
 });
 
 app.get(['/working-with-agents', '/working-with-agents/:project'], (req, res) => {
