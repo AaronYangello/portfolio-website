@@ -1,0 +1,27 @@
+<figure class="delivery-diagram" data-static-workflow="implementation" aria-label="From a human-defined feature to a reviewed implementation">
+  <div class="delivery-input"><span><%= delivery.input %></span><%- include('diagram-arrow', { direction: 'down' }) %></div>
+  <div class="delivery-track">
+    <% delivery.stages.forEach((stage, index) => { %>
+      <% if (index === 1) { %>
+        <%- include('agent-bridge', { bridgeClass: 'build-bridge', bridgeHeight: 300, nodeHeight: 84, targetY: 48, prefix: 'Build the', action: 'approved plan', description: 'After I approve the implementation plan, agents build it' }) %>
+      <% } %>
+      <div class="review-loop review-loop-<%= stage.id %>" data-review-artifact="<%= stage.id %>">
+        <div class="paper-artifact delivery-artifact">
+          <% if (stage.id === 'plan') { %>
+            <svg class="artifact-preview plan-preview" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="m2 8 3 3 5-6m-8 17 3 3 5-6M16 8h18M16 22h14"/></svg>
+          <% } else { %>
+            <svg class="artifact-preview code-preview" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="M2 8h8M6 18v8M2 22h8M16 8h18M16 22h14"/></svg>
+          <% } %>
+          <div class="artifact-label"><h3><%= stage.artifact %></h3><p class="artifact-actor"><%= stage.actor %></p></div>
+        </div>
+        <%- include('diagram-arrow', { direction: 'down' }) %>
+        <div class="independent-review"><span>Independent agents</span><strong>Review and simplify</strong></div>
+        <%- include('diagram-arrow', { direction: 'down' }) %>
+        <p class="human-review"><span>I review the</span><strong><%= stage.review %></strong></p>
+        <span class="revision-rail" aria-hidden="true"></span>
+        <span class="revision-label"><%= stage.revision %></span>
+      </div>
+    <% }) %>
+  </div>
+  <div class="delivery-outcome"><%- include('diagram-arrow', { direction: 'down' }) %><p><%= delivery.outcome %></p></div>
+</figure>

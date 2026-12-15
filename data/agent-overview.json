@@ -1,0 +1,137 @@
+{
+  "title": "How I build with AI.",
+  "intro": "Reusable workflows for planning, building, and reviewing software.",
+  "delivery": {
+    "title": "Feature-sized work.",
+    "skill": "implement-ticket",
+    "insight": "Fix misunderstandings while they’re still plans.",
+    "narrative": [
+      "I use this workflow for whole features and substantial changes. Independent agents using different models review the implementation plan before I see it, including a dedicated simplification agent. Then I scrutinize the plan and clarify intent before implementation begins.",
+      "Catching alignment issues and misunderstandings in a plan is cheaper and easier than fixing them after implementation.",
+      "The code gets another multi-agent review before mine, so my final pass can focus more on taste and optimization."
+    ],
+    "input": "Human-defined feature",
+    "stages": [
+      {
+        "id": "plan",
+        "artifact": "Plan",
+        "actor": "Agents plan the implementation",
+        "review": "implementation plan",
+        "revision": "Revise plan"
+      },
+      {
+        "id": "code",
+        "artifact": "Implemented code",
+        "actor": "Agents build and validate",
+        "review": "implemented code",
+        "revision": "Revise code"
+      }
+    ],
+    "outcome": "I decide: ship or hand off for review."
+  },
+  "workflows": [
+    {
+      "id": "skills-review",
+      "title": "High-stakes code reviews",
+      "skill": "review-code-council",
+      "visual": "council",
+      "specialists": [
+        {
+          "name": "Correctness",
+          "focus": "Behavior and edge cases",
+          "core": true
+        },
+        {
+          "name": "Security",
+          "focus": "Access and tenant boundaries",
+          "core": true
+        },
+        {
+          "name": "Tests",
+          "focus": "Coverage that catches regressions",
+          "core": true
+        },
+        {
+          "name": "Maintainability",
+          "focus": "Coupling and long-term change",
+          "core": false
+        },
+        {
+          "name": "Systems",
+          "focus": "Concurrency and runtime behavior",
+          "core": false
+        },
+        {
+          "name": "Frontend",
+          "focus": "User flows and interaction states",
+          "core": false
+        },
+        {
+          "name": "API",
+          "focus": "Contracts and compatibility",
+          "core": false
+        },
+        {
+          "name": "Data",
+          "focus": "Queries, migrations, and policies",
+          "core": false
+        },
+        {
+          "name": "Wildcard",
+          "focus": "Risks across ownership boundaries",
+          "core": false
+        }
+      ],
+      "insight": "When the cost of being wrong is high.",
+      "narrative": [
+        "I reserve this workflow for changes where getting it wrong has serious consequences. Correctness, security, and test reviewers always participate. I choose additional specialists for the risks and boundaries in the change.",
+        "Reviewers work independently. A separate referee traces or reproduces their claims, combines duplicates, and dismisses unsupported findings. The final report gives me verified findings and the context to act on them."
+      ]
+    },
+    {
+      "id": "skills-ux",
+      "title": "UI/UX audit",
+      "skill": "frontend-ux-review",
+      "visual": "ux",
+      "insight": "Walk every changed user flow.",
+      "narrative": [
+        "I use this workflow to review the actual user experience. I walk through every user flow affected by a change, checking the task, language, and next action.",
+        "I give feedback on the experience. The implementation agent revises the interface, retests the affected flows, and brings them back for another walkthrough."
+      ]
+    },
+    {
+      "id": "skills-designer",
+      "title": "Design judgment",
+      "skill": "Designer Agent",
+      "visual": "designer",
+      "insight": "Design decisions I can delegate.",
+      "narrative": [
+        "The Designer Agent knows my preferences and uses them to make design decisions on my behalf. It sets the direction with the implementation agent, then independently reviews the result and gives feedback.",
+        "Routine decisions stay between the agents. It brings a concern to me when it cannot confidently resolve a choice from my preferences and the project’s constraints."
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "name": "Projection Mapper",
+      "image": "/media/agents/projection-mapping.png",
+      "summary": "A configurable show engine for mapping video, light, and sound onto physical spaces.",
+      "href": "/working-with-agents/projection#projection-specify-before-build",
+      "caseStudyLabel": "Case study: from idea to working system"
+    },
+    {
+      "name": "Beacon",
+      "image": "/media/agents/beacon-sharing-design.png",
+      "summary": "An iOS prototype for finding trusted people in crowded spaces through consent-aware location sharing.",
+      "href": "/working-with-agents/beacon#beacon-context-with-authority",
+      "caseStudyLabel": "Case study: defining a new product"
+    },
+    {
+      "name": "CMMS",
+      "image": "/media/agents/malpais-context.jpg",
+      "summary": "Maintenance software for work orders, inspections, and compliance across multiple shops.",
+      "href": "/working-with-agents/malpais#malpais-product-judgment",
+      "caseStudyLabel": "Case study: product principles in practice"
+    }
+  ]
+}

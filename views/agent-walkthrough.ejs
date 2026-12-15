@@ -7,7 +7,7 @@ function dateLabel(date) { return date ? new Date(date + 'T12:00:00Z').toLocaleD
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Aaron Yangello directs, challenges, and verifies AI agents. Workflow examples and evidence from Malpais, Projection Mapper, and Beacon.">
+  <meta name="description" content="How Aaron Yangello directs, challenges, and verifies AI agents. Workflow examples and evidence from CMMS, Projection Mapper, and Beacon.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#292137">
   <title>How I work with agents — Aaron Yangello</title>
@@ -17,9 +17,7 @@ function dateLabel(date) { return date ? new Date(date + 'T12:00:00Z').toLocaleD
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/agent-walkthrough.css">
-  <link rel="stylesheet" href="/css/agent-skills.css">
   <script src="/js/agent-walkthrough.js" defer></script>
-  <script src="/js/agent-skills.js" defer></script>
 </head>
 <body class="walkthrough-page">
   <a class="skip-link" href="#walkthrough">Skip to walkthrough</a>
@@ -30,13 +28,14 @@ function dateLabel(date) { return date ? new Date(date + 'T12:00:00Z').toLocaleD
   <main id="walkthrough" class="walk-shell">
     <section class="walk-intro" aria-labelledby="walk-title">
       <div><p class="section-kicker">Working with agents / 2026</p><h1 id="walk-title">How I work with agents.</h1><p class="walk-deck">How I use AI to amplify engineering judgment: the decisions I make, the direction I give, and how I check the result.</p></div>
-      <div class="route-note"><span>Three projects. Two reusable skills. One Designer agent.</span><p>Working decisions and the evidence behind them.</p></div>
+      <div class="route-note"><span>Project notes</span><p>Decisions, supporting evidence, and their limits.</p></div>
     </section>
     <nav class="project-tabs" aria-label="Walkthrough sections">
+      <a href="/working-with-agents"><span class="tab-number">01</span><span>Overview</span></a>
       <% walkthrough.projects.forEach(project => { %>
         <a href="/working-with-agents/<%= project.id %>" data-project-link="<%= project.id %>" <%- activeProject === project.id ? 'aria-current="page"' : '' %>><span class="tab-number"><%= project.number %></span><span><%= project.name %></span><span class="tab-lens"><%= project.lens %></span></a>
       <% }) %>
-      <a href="/working-with-agents/skills" data-project-link="skills" <%- activeProject === 'skills' ? 'aria-current="page"' : '' %>><span class="tab-number">04</span><span>Skills & agents</span></a>
+
     </nav>
     <% walkthrough.projects.forEach((project, projectIndex) => { %>
     <section class="project-panel" id="project-<%= project.id %>" data-project="<%= project.id %>" aria-labelledby="title-<%= project.id %>" <%- activeProject !== project.id ? 'hidden' : '' %>>
@@ -105,10 +104,9 @@ function dateLabel(date) { return date ? new Date(date + 'T12:00:00Z').toLocaleD
         </details>
       <% }) %>
       </div>
-      <footer class="project-footer"><p><span><%= project.number %> / 03</span> <%= project.name %></p><% if(projectIndex<walkthrough.projects.length-1) { const next = walkthrough.projects[projectIndex+1]; %><a href="/working-with-agents/<%= next.id %>" data-project-link="<%= next.id %>">Next: <%= next.name %> <span aria-hidden="true">→</span></a><% } else { %><a href="/working-with-agents/skills" data-project-link="skills">Next: Skills & agents <span aria-hidden="true">→</span></a><% } %></footer>
+      <footer class="project-footer"><p><span><%= project.number %> / <%= walkthrough.projects.length + 1 %></span> <%= project.name %></p><% if(projectIndex<walkthrough.projects.length-1) { const next = walkthrough.projects[projectIndex+1]; %><a href="/working-with-agents/<%= next.id %>" data-project-link="<%= next.id %>">Next: <%= next.name %> <span aria-hidden="true">→</span></a><% } else { %><a href="/working-with-agents">Back to overview <span aria-hidden="true">↑</span></a><% } %></footer>
     </section>
     <% }) %>
-    <%- include('partials/agent-skills', { skills, activeProject }) %>
     <footer class="walk-footer"><p>Aaron Yangello / Working with agents</p><p>Working sessions are paraphrased. Historical reports, diagrams, and observed artifacts are labeled separately.</p></footer>
   </main>
   <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-dialog-title"><div class="dialog-heading"><h2 id="media-dialog-title">Supporting evidence</h2><button type="button" data-close-dialog aria-label="Close media">Close <span aria-hidden="true">×</span></button></div><div id="media-dialog-content"></div><p id="media-dialog-caption"></p></dialog>

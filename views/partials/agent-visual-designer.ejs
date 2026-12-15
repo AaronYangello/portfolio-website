@@ -1,0 +1,21 @@
+<figure class="skill-visual designer-visual" aria-label="Designer sets direction, implementation agent builds, and independent Designer review returns feedback; uncertain choices come to me">
+  <div class="designer-input"><div class="paper-artifact principles-sheet"><h4>My preferences</h4><p>Project context</p></div><%- include('diagram-arrow', { direction: 'down' }) %></div>
+  <div class="designer-conversation">
+    <div class="designer-origin">
+      <div class="agent-node"><h4>Designer Agent</h4><p>Sets the UI direction from my preferences.</p></div>
+      <div class="designer-escalation">
+        <div class="escalation-path" aria-hidden="true"><%- include('diagram-arrow', { direction: 'down' }) %><%- include('diagram-arrow', { direction: 'up' }) %></div>
+        <div class="human-annotation"><span>Only when uncertain</span><strong>I clarify the decision</strong><small>Then Designer continues</small></div>
+      </div>
+    </div>
+    <div class="agent-transfer designer-direction-transfer"><span>Design direction</span><svg viewBox="0 0 44 24" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12h43m-5-5 5 5-5 5"/></svg></div>
+    <div class="designer-build-loop">
+      <div class="agent-node"><h4>Implementation agent</h4><p>Builds the UI changes.</p></div>
+      <div class="agent-transfer"><span>UI changes</span><svg viewBox="0 0 44 24" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12h43m-5-5 5 5-5 5"/></svg></div>
+      <div class="agent-node designer-independent"><h4>Independent Designer review</h4><p>Inspects the implemented interface.</p></div>
+      <span class="designer-feedback-return" aria-hidden="true"></span>
+      <p class="designer-feedback-label">Design feedback returns to implementation</p>
+    </div>
+  </div>
+  <figcaption class="visual-caption"><span>Agent collaboration</span></figcaption>
+</figure>

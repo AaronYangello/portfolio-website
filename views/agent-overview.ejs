@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Aaron Yangello uses AI agents to plan, build, and review software, with clear human judgment throughout.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#292137">
+  <title>How I build with AI — Aaron Yangello</title>
+  <link rel="icon" href="/img/ay-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/agent-overview.css">
+</head>
+<body class="agent-overview">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="overview-header">
+    <a class="brand" href="/" aria-label="Aaron Yangello, home"><span class="brand-mark">AY</span><span class="brand-role">Aaron Yangello</span></a>
+    <a class="overview-resume" href="/resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="overview-main">
+    <header class="overview-intro"><h1><%= overview.title %></h1><p><%= overview.intro %></p></header>
+
+    <section class="method-section feature-method" id="skills" aria-labelledby="delivery-title">
+      <div class="feature-method-intro" id="skills-implement">
+        <div class="feature-method-heading">
+          <h2 id="delivery-title"><%= overview.delivery.title %></h2>
+          <p class="method-name"><%= overview.delivery.skill %></p>
+        </div>
+      </div>
+      <div class="method-body">
+        <%- include('partials/agent-narrative', { method: overview.delivery, headingId: 'method-insight' }) %>
+        <div class="method-visual"><%- include('partials/agent-visual-delivery', { delivery: overview.delivery }) %></div>
+      </div>
+    </section>
+
+    <% overview.workflows.forEach((workflow, index) => { %>
+      <section class="method-section" id="<%= workflow.id %>" aria-labelledby="<%= workflow.id %>-title">
+        <header><h2 id="<%= workflow.id %>-title"><%= workflow.title %>.</h2><p class="method-name"><%= workflow.skill %></p></header>
+        <div class="method-body<%= index % 2 === 0 ? ' method-body-reversed' : '' %>">
+          <%- include('partials/agent-narrative', { method: workflow, headingId: workflow.id + '-insight' }) %>
+          <div class="method-visual" data-static-workflow="<%= workflow.id %>">
+            <%- include('partials/agent-visual-' + workflow.visual, { workflow }) %>
+            <% if (workflow.note) { %><p class="visual-note"><%= workflow.note %></p><% } %>
+          </div>
+        </div>
+      </section>
+    <% }) %>
+
+    <section class="method-examples" aria-labelledby="examples-title">
+      <h2 id="examples-title">In practice.</h2>
+      <div class="method-examples-grid">
+        <% overview.examples.forEach(example => { %>
+          <article class="method-example">
+            <img src="<%= example.image %>" alt="" width="480" height="270" loading="lazy">
+            <h3><%= example.name %></h3>
+            <p class="example-summary"><%= example.summary %></p>
+            <a href="<%= example.href %>"><%= example.caseStudyLabel %> <span aria-hidden="true">↗</span><span class="overview-sr-only">: <%= example.name %></span></a>
+          </article>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+
+  <footer class="overview-footer"><a href="/#work">Selected work <span aria-hidden="true">↗</span></a><a href="mailto:ayangello@gmail.com">Say hello <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

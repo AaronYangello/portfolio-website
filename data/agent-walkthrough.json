@@ -3,8 +3,8 @@
   "projects": [
     {
       "id": "malpais",
-      "name": "Malpais",
-      "number": "01",
+      "name": "CMMS",
+      "number": "02",
       "lens": "Inherited complexity",
       "intro": "Taking responsibility for a complex inherited codebase.",
       "context": "A fleet-maintenance platform for mechanics, managers, and administrators across multiple shops.",
@@ -73,13 +73,13 @@
         {
           "id": "product-judgment",
           "title": "I give agents product principles—and challenge the details.",
-          "summary": "We established design principles for Malpais frontend work: put ease of use and reliability first, minimize the mechanic’s time at the computer, and reuse patterns so familiar interactions carry across pages. The later dashboard wording exchange shows those principles guiding a specific decision.",
+          "summary": "We established design principles for CMMS frontend work: put ease of use and reliability first, minimize the mechanic’s time at the computer, and reuse patterns so familiar interactions carry across pages. The later dashboard wording exchange shows those principles guiding a specific decision.",
           "point": "These recorded principles act as guardrails for any agent working on the frontend. I ask agents to judge each change against the mechanic’s workflow, keep shared behavior consistent, and make a clear case for exceptions rather than following my wording blindly.",
           "evidence": "My design principle → a concrete UX decision → implemented wording",
           "visual": {
             "type": "image",
             "src": "malpais-empty-state.png",
-            "alt": "Historical Malpais empty dashboard with a context banner and highlighted shop selector.",
+            "alt": "Historical CMMS empty dashboard with a context banner and highlighted shop selector.",
             "title": "The screen behind the wording decision",
             "caption": "Actual synthetic-fixture capture. This is the intermediate wording, before the final correction.",
             "note": "Accepted wording: “Choose one or more shops to view dashboard data.”"
@@ -209,7 +209,7 @@
     {
       "id": "projection",
       "name": "Projection Mapper",
-      "number": "02",
+      "number": "03",
       "lens": "Zero to one",
       "intro": "From an open-ended idea to a measured hardware system.",
       "context": "A configurable show engine that maps media across surfaces and runs playback on a Raspberry Pi.",
@@ -398,7 +398,7 @@
     {
       "id": "beacon",
       "name": "Beacon",
-      "number": "03",
+      "number": "04",
       "lens": "Unfamiliar territory",
       "intro": "Make the unknowns explicit before they become architecture.",
       "context": "An iOS research prototype for finding trusted people through consent-aware location sharing and directional AR.",

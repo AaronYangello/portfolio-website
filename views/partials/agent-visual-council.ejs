@@ -1,0 +1,29 @@
+<figure class="skill-visual council-visual" aria-label="Select independent reviewers for the risk, then verify their findings">
+  <div class="council-decision"><svg viewBox="0 0 300 104" fill="none" aria-hidden="true"><path d="M150 1 299 52 150 103 1 52Z"/></svg><p>Which reviewers does<br>this change need?</p></div>
+  <svg class="council-selection" viewBox="0 0 600 40" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v16H140v23m-5-5 5 5 5-5M300 16h160v23m-5-5 5 5 5-5"/></svg>
+  <div class="council-mobile-progress"><%- include('diagram-arrow', { direction: 'down' }) %></div>
+  <div class="council-role-groups">
+    <% [true, false].forEach(core => { %>
+      <div class="council-role-group<%= core ? ' council-core' : ' council-selected' %>">
+        <p class="diagram-label"><%= core ? 'Always included' : 'Selected for the risks in this change' %></p>
+        <div class="council-reviewers">
+          <% workflow.specialists.filter(specialist => specialist.core === core).forEach(specialist => { %>
+            <div class="paper-artifact review-sheet" data-reviewer="<%= specialist.name %>"><h4><%= specialist.name %></h4><p><%= specialist.focus %></p></div>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <svg class="council-convergence" viewBox="0 0 600 40" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M140 0v12q0 12 12 12h136q12 0 12 12v3m-5-5 5 5 5-5M460 0v12q0 12-12 12H312q-12 0-12 12"/></svg>
+  <div class="council-mobile-progress"><%- include('diagram-arrow', { direction: 'down' }) %></div>
+  <p class="referee-label">Referee checks independent findings against the code</p>
+  <%- include('diagram-arrow', { direction: 'down' }) %>
+  <div class="paper-artifact council-report">
+    <h4>One checked report</h4>
+    <div class="report-dispositions">
+      <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>Findings verified against evidence</span>
+      <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3h4l4 5H7m-5 5h4l4-5h4m-3-3 3 3-3 3"/></svg>Duplicate findings combined</span>
+      <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>Unsupported findings dismissed</span>
+    </div>
+  </div>
+</figure>

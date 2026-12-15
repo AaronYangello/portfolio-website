@@ -1,0 +1,7 @@
+<% const sourceY = bridgeHeight - nodeHeight / 2; %>
+<div class="flow-bridge <%= bridgeClass %>" style="--bridge-height:<%= bridgeHeight %>px;--bridge-node-height:<%= nodeHeight %>px" aria-label="<%= description %>">
+  <svg class="bridge-path" viewBox="0 0 168 <%= bridgeHeight %>" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M-42 <%= sourceY %>H18m-5-5 5 5-5 5M130 <%= sourceY %>h18V<%= targetY %>h19m-5-5 5 5-5 5"/></svg>
+  <%- include('diagram-arrow', { direction: 'down' }) %>
+  <p class="bridge-node"><span><%= prefix %></span><strong><%= action %></strong></p>
+  <%- include('diagram-arrow', { direction: 'down' }) %>
+</div>

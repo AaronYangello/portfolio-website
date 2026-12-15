@@ -1,7 +1,7 @@
 const express = require('express');
 
 const walkthrough = require('./data/agent-walkthrough.json');
-const skills = require('./data/agent-skills.json');
+const agentOverview = require('./data/agent-overview.json');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -304,12 +304,15 @@ app.get('/work', (req, res) => {
 });
 
 app.get(['/working-with-agents', '/working-with-agents/:project'], (req, res) => {
-  const activeProject = req.params.project || 'malpais';
-  if (activeProject !== 'skills' && !walkthrough.projects.some(project => project.id === activeProject)) {
+  const activeProject = req.params.project;
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  if (!activeProject || activeProject === 'skills') {
+    return res.render('agent-overview', { overview: agentOverview });
+  }
+  if (!walkthrough.projects.some(project => project.id === activeProject)) {
     return res.status(404).send('Walkthrough project not found.');
   }
-  res.set('X-Robots-Tag', 'noindex, nofollow');
-  res.render('agent-walkthrough', { walkthrough, skills, activeProject });
+  res.render('agent-walkthrough', { walkthrough, activeProject });
 });
 
 app.get('/resume', (req, res) => {
